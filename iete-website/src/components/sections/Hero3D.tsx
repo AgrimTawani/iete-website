@@ -1,8 +1,8 @@
 "use client";
 import React, { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Sparkles, Zap, Radio, Cpu, Waves, Calendar, Users } from "lucide-react";
-import { Card3D, Highlight } from "@/components/ui/card-3d";
+import { Sparkles, Radio, Cpu, Waves, Calendar, Users } from "lucide-react";
+import { Highlight } from "@/components/ui/card-3d";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Electronics3D } from "@/components/3d/Electronics3DClient";
 
@@ -83,24 +83,6 @@ export function Hero3D() {
         particle.draw();
       });
 
-      // Draw connections
-      particles.forEach((a, i) => {
-        particles.slice(i + 1).forEach((b) => {
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 150) {
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.2 * (1 - distance / 150)})`;
-            ctx.lineWidth = 0.5;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        });
-      });
-
       requestAnimationFrame(animate);
     }
 
@@ -116,7 +98,7 @@ export function Hero3D() {
   }, []);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-black">
+    <section id="hero" className="relative min-h-screen w-full overflow-hidden bg-black">
       {/* 3D Electronics Background */}
       <Electronics3D />
       
@@ -205,44 +187,6 @@ export function Hero3D() {
             through professional training and innovation
           </motion.p>
 
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="flex flex-col items-center justify-center gap-4 sm:flex-row"
-          >
-            <Card3D>
-              <a
-                href="#about"
-                className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-10 py-4 font-bold text-white shadow-2xl shadow-cyan-500/50 transition-all hover:shadow-cyan-500/80"
-              >
-                <span className="relative z-10 flex items-center space-x-2">
-                  <Zap className="h-5 w-5" />
-                  <span>Explore More</span>
-                </span>
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-cyan-600 to-blue-700"
-                  initial={{ x: "-100%" }}
-                  whileHover={{ x: 0 }}
-                  transition={{ duration: 0.3 }}
-                />
-              </a>
-            </Card3D>
-
-            <Card3D>
-              <a
-                href="/spark"
-                className="group relative overflow-hidden rounded-xl border-2 border-cyan-500/50 bg-black/50 px-10 py-4 font-bold text-white backdrop-blur-sm transition-all hover:border-cyan-500 hover:bg-cyan-500/10"
-              >
-                <span className="relative z-10 flex items-center space-x-2">
-                  <Trophy className="h-5 w-5 text-cyan-400" />
-                  <span>DJ Spark</span>
-                </span>
-              </a>
-            </Card3D>
-          </motion.div>
-
           {/* Stats */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -251,9 +195,9 @@ export function Hero3D() {
             className="mt-24 grid grid-cols-1 gap-6 sm:grid-cols-3"
           >
             {[
-              { icon: Calendar, label: "Years of Excellence", value: "10+" },
-              { icon: Waves, label: "Events Organized", value: "50+" },
-              { icon: Users, label: "Students Impacted", value: "1000+" },
+              { icon: Calendar, label: "", value: "" },
+              { icon: Waves, label: "", value: "" },
+              { icon: Users, label: "", value: "" },
             ].map((stat, idx) => (
               <SpotlightCard
                 key={idx}
@@ -298,9 +242,3 @@ export function Hero3D() {
   );
 }
 
-// Trophy icon component
-const Trophy = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-  </svg>
-);

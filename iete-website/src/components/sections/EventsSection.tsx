@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Calendar, Users, Trophy, Lightbulb, Cpu, Wifi, Zap, Sparkles } from "lucide-react";
+import { Calendar, Trophy, Cpu, Wifi, Zap, Sparkles } from "lucide-react";
 import { Card3D } from "@/components/ui/card-3d";
 import { SpotlightCard, GlowingCard } from "@/components/ui/spotlight-card";
 
@@ -16,7 +16,7 @@ const events = [
   {
     title: "DJ Spark",
     description:
-      "National Level project competition bringing together engineering students from across Maharashtra to showcase innovative projects.",
+      "National Level project competition organized by IETE-ISF DJSCE, bringing together engineering students from across Maharashtra to showcase innovative electronics and telecommunication projects. One of the flagship events of the EXTC department.",
     icon: Trophy,
     gradient: "from-yellow-500 via-amber-500 to-orange-500",
     neonColor: "shadow-yellow-500/50",
@@ -25,49 +25,44 @@ const events = [
     featured: true,
   },
   {
-    title: "Technical Workshops",
-    description: "Hands-on workshops on latest technologies in Electronics and Telecommunication.",
-    icon: Cpu,
+    title: "DJ Strike",
+    description:
+      "A thrilling technical treasure hunt that tests participants on their problem-solving abilities, logical reasoning, and knowledge of electronics. Teams compete through multiple rounds of challenging puzzles and tasks.",
+    icon: Zap,
     gradient: "from-cyan-500 via-blue-500 to-cyan-600",
     neonColor: "shadow-cyan-500/50",
     borderColor: "border-cyan-500/50",
     glowColor: "bg-gradient-to-r from-cyan-600 via-blue-600 to-cyan-600",
   },
   {
-    title: "Guest Lectures",
-    description: "Industry experts sharing insights on emerging trends and career opportunities.",
-    icon: Users,
+    title: "Unplugged",
+    description:
+      "The cultural and non-technical face of IETE, bringing the creative and fun side out of engineering students. Features games, performances, and interactive activities that go beyond the textbook.",
+    icon: Sparkles,
+    gradient: "from-purple-500 via-pink-500 to-rose-500",
+    neonColor: "shadow-purple-500/50",
+    borderColor: "border-purple-500/50",
+    glowColor: "bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600",
+  },
+  {
+    title: "Encore",
+    description:
+      "An inter-college technical fest that brings together students from various colleges for a day of competitive events, workshops, and knowledge sharing in the domain of electronics and telecommunication.",
+    icon: Cpu,
     gradient: "from-blue-500 via-cyan-500 to-blue-600",
     neonColor: "shadow-blue-500/50",
     borderColor: "border-blue-500/50",
     glowColor: "bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600",
   },
   {
-    title: "Innovation Hackathons",
-    description: "24-hour coding marathons to solve real-world engineering challenges.",
-    icon: Lightbulb,
-    gradient: "from-yellow-400 via-yellow-500 to-amber-500",
-    neonColor: "shadow-yellow-500/50",
-    borderColor: "border-yellow-500/50",
-    glowColor: "bg-gradient-to-r from-yellow-600 via-yellow-600 to-amber-600",
-  },
-  {
-    title: "IoT & Wireless Tech",
-    description: "Seminars on latest developments in wireless technologies and IoT applications.",
+    title: "ICWICON",
+    description:
+      "International Conference on Wireless Information and Communication Networks — a prestigious academic conference bringing together researchers, professionals, and students to discuss advancements in wireless communication and networking.",
     icon: Wifi,
-    gradient: "from-cyan-400 via-cyan-500 to-blue-500",
-    neonColor: "shadow-cyan-500/50",
-    borderColor: "border-cyan-500/50",
-    glowColor: "bg-gradient-to-r from-cyan-600 via-cyan-600 to-blue-600",
-  },
-  {
-    title: "Research Symposiums",
-    description: "Platform for students to present research papers and innovative ideas.",
-    icon: Sparkles,
-    gradient: "from-blue-400 via-cyan-400 to-cyan-500",
-    neonColor: "shadow-blue-500/50",
-    borderColor: "border-blue-500/50",
-    glowColor: "bg-gradient-to-r from-blue-600 via-cyan-600 to-cyan-600",
+    gradient: "from-emerald-500 via-teal-500 to-cyan-500",
+    neonColor: "shadow-emerald-500/50",
+    borderColor: "border-emerald-500/50",
+    glowColor: "bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600",
   },
 ];
 
@@ -95,7 +90,7 @@ export function EventsSection() {
           
           <h2 className="mb-6 text-5xl font-black md:text-6xl lg:text-7xl">
             <span className="bg-gradient-to-r from-cyan-400 via-yellow-400 to-cyan-400 bg-clip-text text-transparent">
-              What We Do
+              Our Events
             </span>
           </h2>
           <p className="mx-auto max-w-3xl text-lg text-cyan-100/70">

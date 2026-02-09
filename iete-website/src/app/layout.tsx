@@ -4,6 +4,7 @@ import "./globals.css";
 import { AdvancedNavbar } from "@/components/layout/AdvancedNavbar";
 import { Footer } from "@/components/layout/Footer";
 import { IETEPageLoader } from "@/components/ui/iete-page-loader";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {/* Cursor Glow */}
+        <CursorGlow />
+
         {/* Page Loader */}
         <IETEPageLoader />
         
